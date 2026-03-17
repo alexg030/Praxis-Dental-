@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smile — Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─── */
+:root {
+  --cream:    #FFF0E1;
+  --lavender: #C8C3FF;
+  --purple:   #6B63B5;
+  --ink:      #1D1D2E;
+  --grey:     #8A8A9A;
+  --white:    #FFFFFF;
+  --bg:       #F8F7F4;
+
+  --font: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --page: 1400px;
+  --pad:  clamp(20px, 5vw, 80px);
+  --gap:  clamp(6px, 1vw, 14px);
+  --radius: 6px;
+}
+
+/* ─── RESET ─── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--bg); }
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+img { max-width: 100%; height: auto; display: block; }
+
+/* ─── STRUCTURE ─── */
+.container {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+/* ─── HERO ─── */
+.hero {
+  width: 100%;
+  overflow: hidden;
+}
+.hero img {
+  width: 100%;
+  height: clamp(400px, 56vw, 800px);
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ─── PROJECT HEADER ─── */
+.project-header {
+  padding: clamp(60px, 8vw, 120px) 0;
+  text-align: center;
+}
+.project-header .overline {
+  font-size: clamp(10px, 1.1vw, 13px);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--purple);
+  margin-bottom: 20px;
+}
+.project-header h1 {
+  font-size: clamp(32px, 5vw, 64px);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 28px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.project-header .divider {
+  width: 48px;
+  height: 3px;
+  background: var(--lavender);
+  border-radius: 2px;
+  margin: 0 auto 28px;
+}
+.project-header p {
+  font-size: clamp(15px, 1.6vw, 18px);
+  line-height: 1.75;
+  color: var(--grey);
+  max-width: 560px;
+  margin: 0 auto;
+  font-weight: 400;
+}
+
+/* ─── META BAR ─── */
+.meta {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 40px 0;
+  border-top: 1px solid rgba(0,0,0,0.08);
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  margin-bottom: clamp(40px, 6vw, 80px);
+}
+.meta dt {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--grey);
+  margin-bottom: 8px;
+}
+.meta dd {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+/* ─── IMAGE SECTIONS ─── */
+.img-full {
+  margin-bottom: var(--gap);
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.img-full img {
+  width: 100%;
+  display: block;
+}
+
+.img-row {
+  display: grid;
+  gap: var(--gap);
+  margin-bottom: var(--gap);
+}
+.img-row.cols-2 { grid-template-columns: 1fr 1fr; }
+.img-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+.img-row .cell {
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.img-row .cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ─── TEXT SECTION ─── */
+.text-section {
+  padding: clamp(48px, 7vw, 100px) 0;
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto;
+}
+.text-section .label {
+  font-size: clamp(10px, 1vw, 12px);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--purple);
+  margin-bottom: 16px;
+}
+.text-section h2 {
+  font-size: clamp(24px, 3.4vw, 44px);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-bottom: 20px;
+}
+.text-section p {
+  font-size: clamp(14px, 1.5vw, 17px);
+  line-height: 1.8;
+  color: var(--grey);
+  font-weight: 400;
+}
+
+/* ─── FULL BLEED (edge to edge) ─── */
+.bleed {
+  width: 100%;
+  margin-bottom: var(--gap);
+}
+.bleed img {
+  width: 100%;
+  display: block;
+}
+
+/* ─── CENTERED IMAGE (original size) ─── */
+.img-center-original {
+  width: 100%;
+  margin-bottom: var(--gap);
+  text-align: center;
+}
+.img-center-original img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  display: inline-block;
+}
+
+/* ─── PADDED IMAGE SECTION ─── */
+.section-padded {
+  padding: 0 var(--pad);
+  max-width: var(--page);
+  margin: 0 auto;
+}
+
+/* ─── CREAM ACCENT BAND ─── */
+.band {
+  background: var(--cream);
+  padding: clamp(40px, 6vw, 80px) 0;
+  margin-bottom: var(--gap);
+}
+.band .inner {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+.band img {
+  width: 100%;
+  border-radius: var(--radius);
+}
+
+/* ─── CREDITS ─── */
+.credits-section {
+  border-top: 1px solid rgba(0,0,0,0.08);
+  padding: clamp(48px, 6vw, 80px) 0;
+  margin-top: clamp(40px, 6vw, 80px);
+}
+.credits-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 40px;
+}
+.credits-grid h4 {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+.credits-grid ul {
+  list-style: none;
+}
+.credits-grid li {
+  font-size: 14px;
+  line-height: 2;
+  color: var(--grey);
+}
+
+/* ─── FOOTER ─── */
+footer {
+  text-align: center;
+  padding: 48px var(--pad);
+  border-top: 1px solid rgba(0,0,0,0.08);
+  margin-top: 40px;
+}
+footer p {
+  font-size: 12px;
+  color: var(--grey);
+  line-height: 1.8;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .meta { grid-template-columns: 1fr 1fr; }
+  .img-row.cols-2 { grid-template-columns: 1fr; }
+  .img-row.cols-3 { grid-template-columns: 1fr; }
+  .credits-grid { grid-template-columns: 1fr; gap: 24px; }
+}
+
+/* ─── SCROLL REVEAL ─── */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+[data-reveal].visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+
+<!-- ═══════════════════════════════════════════
+     HERO — Full bleed, logo + person
+     ═══════════════════════════════════════════ -->
+<div class="hero">
+  <img src="img/hero.png" alt="Smile — Brand Identity Hero">
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PROJECT HEADER
+     ═══════════════════════════════════════════ -->
+<div class="container">
+  <div class="project-header" data-reveal>
+    <p class="overline">Brand Identity &amp; Experience Design</p>
+    <h1>A dental practice designed to make you feel at home.</h1>
+    <div class="divider"></div>
+    <p>Smile reimagines the dental experience with warmth, trust, and a patient-first philosophy. From interior design to packaging, every touchpoint dissolves anxiety and creates connection.</p>
+  </div>
+
+  <!-- META -->
+  <dl class="meta" data-reveal>
+    <div>
+      <dt>Client</dt>
+      <dd>Smile Oral Care</dd>
+    </div>
+    <div>
+      <dt>Year</dt>
+      <dd>2026</dd>
+    </div>
+    <div>
+      <dt>Scope</dt>
+      <dd>Identity, Web, Social,<br>Packaging, Interior</dd>
+    </div>
+    <div>
+      <dt>Location</dt>
+      <dd>Berlin, Germany</dd>
+    </div>
+  </dl>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PHONE ON COUCH — Lifestyle shot
+     ═══════════════════════════════════════════ -->
+<div class="section-padded" data-reveal>
+  <div class="img-full">
+    <img src="img/phone.png" alt="Smile app on phone resting on sofa">
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     TEXT — Brand Philosophy
+     ═══════════════════════════════════════════ -->
+<div class="container">
+  <div class="text-section" data-reveal>
+    <p class="label">Brand Strategy</p>
+    <h2>Not just a logo.<br>A feeling.</h2>
+    <p>We built the Smile brand from the inside out. Every detail — the soft lavender palette, the rounded logo, the warm cream tones — is designed to signal safety and care before a single word is read.</p>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     WEBSITE MOCKUP — Full width browser shot
+     ═══════════════════════════════════════════ -->
+<div class="section-padded" data-reveal>
+  <div class="img-full">
+    <img src="img/website.jpeg" alt="Smile website design in browser">
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     TEXT — Digital
+     ═══════════════════════════════════════════ -->
+<div class="container">
+  <div class="text-section" data-reveal>
+    <p class="label">Digital Presence</p>
+    <h2>The website that smiles back.</h2>
+    <p>Clean, fast, and built around booking. The Smile website puts the patient journey first — from the first impression to the first appointment.</p>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     INSTAGRAM — Full-width IG Feed (3 phones)
+     ═══════════════════════════════════════════ -->
+<div class="section-padded" data-reveal>
+  <div class="img-full">
+    <img src="img/ig-feed.png" alt="Smile Instagram feed on three phones">
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     IG STORIES — Full-width (3 phones)
+     ═══════════════════════════════════════════ -->
+<div class="section-padded" data-reveal>
+  <div class="img-full">
+    <img src="img/ig-stories.png" alt="Smile Instagram stories on three phones">
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     TEXT — Out of Home
+     ═══════════════════════════════════════════ -->
+<div class="container">
+  <div class="text-section" data-reveal>
+    <p class="label">Out of Home</p>
+    <h2>From screens to streets.</h2>
+    <p>The Smile identity was designed to be just as striking at city scale. Bold, simple, unmistakable — whether you see it on a billboard or a bus shelter.</p>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     BILLBOARD — Full bleed
+     ═══════════════════════════════════════════ -->
+<div class="bleed" data-reveal>
+  <img src="img/wall-posters.png" alt="Smile street poster campaign with woman walking">
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     OUTDOOR — Bus full width
+     ═══════════════════════════════════════════ -->
+<div class="bleed" data-reveal>
+  <img src="images/billboard-building.png" alt="Smile billboard with bus">
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     OUTDOOR — Street sign (billboard) right under bus
+     ═══════════════════════════════════════════ -->
+<div class="img-center-original" data-reveal>
+  <img src="img/outdoor-sign.png" alt="Smile outdoor signage">
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     TEXT — Packaging
+     ═══════════════════════════════════════════ -->
+<div class="container">
+  <div class="text-section" data-reveal>
+    <p class="label">Packaging</p>
+    <h2>The Smile Box.</h2>
+    <p>A thoughtfully curated collection of oral care essentials — sustainable, beautiful, and built to make the Smile experience travel home with every patient.</p>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PACKAGING — Full width, cream band
+     ═══════════════════════════════════════════ -->
+<div class="band" data-reveal>
+  <div class="inner">
+    <img src="img/packaging.png" alt="Smile packaging box handoff">
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     CREDITS
+     ═══════════════════════════════════════════ -->
+<div class="container">
+  <div class="credits-section" data-reveal>
+    <div class="credits-grid">
+      <div>
+        <h4>Our Role</h4>
+        <ul>
+          <li>Brand Strategy</li>
+          <li>Visual Identity</li>
+          <li>Website Design</li>
+          <li>Social Media Design</li>
+          <li>Packaging Design</li>
+          <li>Interior Concept</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Partners</h4>
+        <ul>
+          <li>Photography — TBD</li>
+          <li>3D Rendering — TBD</li>
+          <li>Development — TBD</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Studio</h4>
+        <ul>
+          <li>2026</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════ -->
+<footer>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════
+     SCROLL REVEAL
+     ═══════════════════════════════════════════ -->
+<script>
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
